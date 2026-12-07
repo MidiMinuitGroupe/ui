@@ -34,6 +34,8 @@ const LOGOS: Record<string, string> = {
   contest: `<rect x="6" y="16" width="36" height="8" rx="2"/><path d="M24 16v26M38 24v14a4 4 0 0 1 -4 4h-20a4 4 0 0 1 -4 -4v-14M15 16a5 5 0 0 1 0 -10a9.6 16 0 0 1 9 10a9.6 16 0 0 1 9 -10a5 5 0 0 1 0 10"/>`,
   scanner: `<path d="M7 15v-4a4 4 0 0 1 4 -4h4M33 7h4a4 4 0 0 1 4 4v4M41 33v4a4 4 0 0 1 -4 4h-4M15 41h-4a4 4 0 0 1 -4 -4v-4M10 24h28"/>`,
   fixit: `<path d="M14 20h6v-6l-7 -7a12 12 0 0 1 16 16l12 12a4 4 0 0 1 -6 6l-12 -12a12 12 0 0 1 -16 -16l7 7"/>`,
+  // Deux flûtes (Privatisations : événements privés, devis et factures).
+  privatisations: `<path d="M11 6h10l-1 13a4 4 0 0 1 -8 0zM16 23v17M11 40h10M27 6h10l-1 13a4 4 0 0 1 -8 0zM32 23v17M27 40h10"/>`,
   ecrans: `<rect x="5" y="8" width="38" height="26" rx="4"/><path d="M24 34v7M15 41h18"/><path d="M20 15.5l9.5 5.5l-9.5 5.5z" fill="currentColor"/>`,
 };
 
@@ -43,6 +45,7 @@ export const APP_POLES: Record<string, Pole> = {
   food: "FNB",
   "bar-manager": "FNB",
   booking: "FNB",
+  privatisations: "FNB",
   fixit: "OPERATIONS",
   scanner: "OPERATIONS",
   contest: "COMMUNICATION",
