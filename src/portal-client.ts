@@ -54,10 +54,12 @@ export type SessionCacheOptions<V> = {
  */
 export function createSessionCache<V>({ ttlMs = 60_000, max = 500, keep = () => true }: SessionCacheOptions<V> = {}) {
   const entries = new Map<string, { expires: number; value: Promise<V> }>();
+  // Horloge monotone : Next.js (cacheComponents) refuse Date.now() pendant le pré-rendu d'une page.
+  const clock = () => performance.now();
 
   return function cached(key: string | null | undefined, load: () => Promise<V>): Promise<V> {
     if (!key) return load();
-    const now = Date.now();
+    const now = clock();
     const hit = entries.get(key);
     if (hit && hit.expires > now) return hit.value;
 
