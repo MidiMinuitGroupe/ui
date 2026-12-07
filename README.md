@@ -1,7 +1,7 @@
 # @midiminuit/ui
 
 Thème et composants communs des applications Midi Minuit Groupe : portail, Planning, puis les autres.
-Ne contient que de l'affichage : aucune donnée, aucun secret (dépôt public, installé par Vercel sans clé).
+Contient l'affichage et, depuis la v0.5.0, le client serveur du portail (`@midiminuit/ui/portal-client`) : aucune donnée, aucun secret (dépôt public, installé par Vercel sans clé).
 
 ## Installer dans une application (Next.js 16, Tailwind 4)
 
@@ -68,3 +68,13 @@ Ne contient que de l'affichage : aucune donnée, aucun secret (dépôt public, i
 ## Publier une version
 
 Modifier, puis `git tag v0.x.y && git push --tags`, et mettre à jour la version dans chaque application.
+
+## Client du portail (v0.5.0)
+
+`@midiminuit/ui/portal-client`, côté serveur seulement :
+
+- `fetchPortal(PORTAL_URL, "/api/me?app=<slug>", cookie)` : appel avec le cookie de session reçu, délai maximal de 3 s
+  (`PORTAL_TIMEOUT_MS`), `{ ok: false, status: 401 | 403 }` ou `{ ok: true, data }` ; sinon `PortalUnavailableError`.
+- `createSessionCache({ ttlMs: 60_000, keep })` : garde la réponse 60 s par instance et par jeton de session
+  (`getSessionCookie` de better-auth), regroupe les appels simultanés, ne garde jamais un échec. Un retrait d'accès
+  s'applique donc au plus 60 s plus tard.

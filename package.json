@@ -1,6 +1,6 @@
 {
   "name": "@midiminuit/ui",
-  "version": "0.4.1",
+  "version": "0.5.0",
   "description": "Thème et composants communs des applications Midi Minuit Groupe (Next.js 16, Tailwind 4).",
   "license": "UNLICENSED",
   "type": "module",
@@ -26,7 +26,8 @@
     "./avatar": "./src/avatar.tsx",
     "./brand": "./src/brand.tsx",
     "./classes": "./src/classes.ts",
-    "./app-icons": "./src/app-icons.tsx"
+    "./app-icons": "./src/app-icons.tsx",
+    "./portal-client": "./src/portal-client.ts"
   },
   "peerDependencies": {
     "lucide-react": ">=0.400.0",
