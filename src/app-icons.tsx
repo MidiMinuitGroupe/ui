@@ -36,6 +36,8 @@ const LOGOS: Record<string, string> = {
   fixit: `<path d="M14 20h6v-6l-7 -7a12 12 0 0 1 16 16l12 12a4 4 0 0 1 -6 6l-12 -12a12 12 0 0 1 -16 -16l7 7"/>`,
   // Deux flûtes (Privatisations : événements privés, devis et factures).
   privatisations: `<path d="M11 6h10l-1 13a4 4 0 0 1 -8 0zM16 23v17M11 40h10M27 6h10l-1 13a4 4 0 0 1 -8 0zM32 23v17M27 40h10"/>`,
+  // Ticket à talon (Tickets conso : boissons et plats des événements).
+  tickets: `<path d="M6 13h36v7a4 4 0 0 0 0 8v7h-36v-7a4 4 0 0 0 0 -8zM30 13v4M30 22v4M30 31v4"/>`,
   ecrans: `<rect x="5" y="8" width="38" height="26" rx="4"/><path d="M24 34v7M15 41h18"/><path d="M20 15.5l9.5 5.5l-9.5 5.5z" fill="currentColor"/>`,
 };
 
@@ -46,6 +48,7 @@ export const APP_POLES: Record<string, Pole> = {
   "bar-manager": "FNB",
   booking: "FNB",
   privatisations: "FNB",
+  tickets: "FNB",
   fixit: "OPERATIONS",
   scanner: "OPERATIONS",
   contest: "COMMUNICATION",
